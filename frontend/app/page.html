@@ -745,7 +745,7 @@ function switchPage(name) {
   });
   const pg = document.getElementById("page-" + name);
   if (pg) pg.classList.add("active");
-
+yield
   if (name === "home")      loadDashboard();
   if (name === "jobs")      { if (!jobsInitialized) { loadJobs(); jobsInitialized = true; } }
   if (name === "skills")    { if (!skillsInitialized) { loadSkills(); skillsInitialized = true; } }
