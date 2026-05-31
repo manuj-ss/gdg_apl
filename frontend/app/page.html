@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>CareerIQ — Career Intelligence Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0a0a0f;--ink2:#3a3a4a;--ink3:#7a7a8a;
+  --bg:#f5f4f0;--bg2:#fffffe;--bg3:#eeecea;
+  --accent:#1a1aff;--accent2:#ff3366;--accent3:#00cc88;
+  --gold:#f5a623;--card-r:16px;
+  --font-head:'Syne',sans-serif;--font-body:'DM Sans',sans-serif;
+}
+body{font-family:var(--font-body);background:var(--bg);color:var(--ink);min-height:100vh;overflow-x:hidden}
+
+/* NAV */
+nav{display:flex;align-items:center;justify-content:space-between;padding:14px 32px;background:var(--bg2);border-bottom:1.5px solid #e0deda;position:sticky;top:0;z-index:100;flex-wrap:wrap;gap:10px}
+.logo{font-family:var(--font-head);font-size:22px;font-weight:800;letter-spacing:-1px;color:var(--ink)}
+.logo span{color:var(--accent)}
+.nav-tabs{display:flex;gap:4px;background:var(--bg3);border-radius:10px;padding:4px;flex-wrap:wrap}
+.nav-tab{font-family:var(--font-body);font-size:13px;font-weight:500;padding:7px 14px;border-radius:7px;border:none;cursor:pointer;background:transparent;color:var(--ink3);transition:all .2s}
+.nav-tab.active{background:var(--bg2);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.nav-tab:hover:not(.active){color:var(--ink);background:rgba(255,255,255,.5)}
+.nav-right{display:flex;align-items:center;gap:10px}
+.badge-live{background:#ff3366;color:#fff;font-size:10px;font-weight:700;padding:3px 8px;border-radius:20px;letter-spacing:.5px;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
+
+/* PAGES */
+.page{display:none;padding:32px;max-width:1200px;margin:0 auto;animation:fadeUp .35s ease}
+.page.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+
+/* HERO / ONBOARD */
+.hero{text-align:center;padding:48px 0 36px}
+.hero-eyebrow{font-size:11px;font-weight:700;letter-spacing:2.5px;color:var(--accent);text-transform:uppercase;margin-bottom:18px}
+.hero h1{font-family:var(--font-head);font-size:clamp(36px,5vw,66px);font-weight:800;line-height:1.04;letter-spacing:-2px;color:var(--ink);margin-bottom:18px}
+.hero h1 em{color:var(--accent);font-style:normal}
+.hero p{font-size:18px;color:var(--ink2);max-width:560px;margin:0 auto 36px;line-height:1.65}
+.hero-badges{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:40px}
+.hero-badge{background:var(--bg2);border:1.5px solid #e0deda;border-radius:20px;padding:6px 16px;font-size:13px;font-weight:500;color:var(--ink2)}
+.profile-card{background:var(--bg2);border:1.5px solid #e0deda;border-radius:var(--card-r);padding:36px;max-width:700px;margin:0 auto;text-align:left}
+.profile-card h3{font-family:var(--font-head);font-size:20px;font-weight:700;margin-bottom:24px;color:var(--ink)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-group label{font-size:11px;font-weight:700;color:var(--ink3);letter-spacing:.8px;text-transform:uppercase}
+.form-group input,.form-group select,.form-group textarea{font-family:var(--font-body);font-size:14px;padding:10px 14px;border:1.5px solid #e0deda;border-radius:9px;background:var(--bg);color:var(--ink);outline:none;transition:border-color .2s,box-shadow .2s}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(26,26,255,.08)}
+.form-group textarea{resize:vertical;min-height:90px;line-height:1.6}
+.skills-input-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.skill-tag{background:var(--bg3);border:1px solid #d8d5cf;border-radius:20px;padding:5px 12px;font-size:13px;display:flex;align-items:center;gap:6px;animation:fadeUp .2s ease}
+.skill-tag button{border:none;background:none;cursor:pointer;color:var(--ink3);font-size:15px;line-height:1;padding:0;transition:color .15s}
+.skill-tag button:hover{color:var(--accent2)}
+.skill-add{border:1.5px dashed #c0bdba;border-radius:20px;padding:5px 14px;font-size:13px;background:none;cursor:pointer;color:var(--ink3);font-family:var(--font-body);transition:all .2s}
+.skill-add:hover{border-color:var(--accent);color:var(--accent)}
+
+/* BUTTONS */
+.btn{font-family:var(--font-body);font-size:15px;font-weight:600;padding:12px 28px;border-radius:10px;border:none;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.btn-primary{background:var(--ink);color:#fff}
+.btn-primary:hover{background:#1a1a2e;transform:translateY(-1px);box-shadow:0 4px 16px rgba(0,0,0,.2)}
+.btn-accent{background:var(--accent);color:#fff}
+.btn-accent:hover{background:#0000d0;transform:translateY(-1px);box-shadow:0 4px 16px rgba(26,26,255,.3)}
+.btn-ghost{background:transparent;border:1.5px solid #d8d5cf;color:var(--ink)}
+.btn-ghost:hover{background:var(--bg3);border-color:#b0ada8}
+.btn-danger{background:#fde8ec;color:#c0143c;border:1.5px solid #f4b8c4}
+.btn-sm{font-size:13px;padding:8px 16px;border-radius:8px}
+.btn-xs{font-size:11px;padding:5px 12px;border-radius:6px}
+
+/* DASHBOARD */
+.dash-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:28px;gap:16px;flex-wrap:wrap}
+.dash-header h2{font-family:var(--font-head);font-size:30px;font-weight:800;letter-spacing:-1px;color:var(--ink)}
+.dash-header p{font-size:14px;color:var(--ink3);margin-top:5px}
+.metrics-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+.metric-card{background:var(--bg2);border:1.5px solid #e0deda;border-radius:var(--card-r);padding:20px 22px;transition:transform .2s,box-shadow .2s}
+.metric-card:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.07)}
+.metric-label{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--ink3);margin-bottom:10px}
+.metric-val{font-family:var(--font-head);font-size:34px;font-weight:800;color:var(--ink);line-height:1}
+.metric-sub{font-size:12px;color:var(--ink3);margin-top:4px}
+.metric-change{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px;margin-top:10px}
+.up{background:#d4f7e8;color:#0a7a45}
+.down{background:#fde8ec;color:#c0143c}
+.neutral{background:#e8f0ff;color:#1a1aff}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;margin-bottom:20px}
+
+/* CARD */
+.card{background:var(--bg2);border:1.5px solid #e0deda;border-radius:var(--card-r);padding:22px 24px}
+.card-title{font-family:var(--font-head);font-size:15px;font-weight:700;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;color:var(--ink)}
+.card-title span{font-size:12px;font-weight:400;color:var(--ink3)}
+.divider{border:none;border-top:1px solid var(--bg3);margin:16px 0}
+
+/* SKILL BARS */
+.skill-row{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--bg3)}
+.skill-row:last-child{border:none}
+.skill-name{font-size:12px;font-weight:500;width:110px;flex-shrink:0;color:var(--ink2)}
+.skill-bar-wrap{flex:1;height:7px;background:var(--bg3);border-radius:4px;overflow:hidden}
+.skill-bar{height:100%;border-radius:4px;transition:width 1.2s cubic-bezier(.4,0,.2,1)}
+.skill-pct{font-size:11px;font-weight:600;width:34px;text-align:right;color:var(--ink3)}
+.skill-gap-badge{font-size:9px;font-weight:700;padding:2px 8px;border-radius:20px;width:52px;text-align:center;letter-spacing:.3px}
+.gap-high{background:#fde8ec;color:#c0143c}
+.gap-med{background:#fef3d0;color:#9a6500}
+.gap-low{background:#d4f7e8;color:#0a7a45}
+
+/* PROB FACTORS */
+.prob-bar{width:100%;height:10px;background:var(--bg3);border-radius:5px;overflow:hidden;margin:12px 0}
+.prob-fill{height:100%;border-radius:5px;background:linear-gradient(90deg,var(--accent3),var(--accent));transition:width 1.2s ease}
+.prob-factors{list-style:none;margin-top:4px}
+.prob-factor{font-size:12px;padding:5px 0;display:flex;align-items:center;gap:8px;color:var(--ink2)}
+.prob-factor::before{content:'';width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.pos-f{color:#0a7a45}.pos-f::before{background:#0a7a45}
+.neg-f{color:#c0143c}.neg-f::before{background:#c0143c}
+.neu-f::before{background:var(--ink3)}
+
+/* JOB CARDS */
+.job-card{background:var(--bg2);border:1.5px solid #e0deda;border-radius:var(--card-r);padding:18px 20px;margin-bottom:12px;cursor:pointer;transition:all .2s}
+.job-card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 8px 24px rgba(26,26,255,.08)}
+.job-card.selected{border-color:var(--accent);background:#f7f7ff}
+.job-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px}
+.job-title{font-family:var(--font-head);font-size:15px;font-weight:700;color:var(--ink)}
+.job-company{font-size:13px;color:var(--ink2);margin-top:2px}
+.match-score{font-family:var(--font-head);font-size:24px;font-weight:800;color:var(--accent);line-height:1}
+.match-label{font-size:9px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--ink3);text-align:right}
+.job-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.job-tag{font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;background:var(--bg3);color:var(--ink2)}
+.job-tag.remote{background:#e8f0ff;color:#1a1aff}
+.job-tag.urgent{background:#fde8ec;color:#c0143c}
+.job-salary{font-size:13px;font-weight:600;color:var(--ink);margin-top:6px}
+
+/* ATS */
+.ats-issues{list-style:none}
+.ats-issue{font-size:13px;padding:9px 12px;border-radius:9px;margin-bottom:7px;display:flex;align-items:flex-start;gap:10px;line-height:1.5}
+.ats-issue.error{background:#fde8ec;color:#7a0020}
+.ats-issue.warn{background:#fef3d0;color:#6a4400}
+.ats-issue.ok{background:#d4f7e8;color:#0a4a28}
+.ats-issue-icon{font-size:15px;flex-shrink:0;margin-top:1px}
+.keyword-grid{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.kw-match{background:#d4f7e8;color:#0a7a45;font-size:12px;font-weight:600;padding:3px 10px;border-radius:20px}
+.kw-miss{background:#fde8ec;color:#c0143c;font-size:12px;font-weight:600;padding:3px 10px;border-radius:20px}
+
+/* INTERVIEW */
+.question-card{background:var(--bg2);border:1.5px solid #e0deda;border-radius:var(--card-r);overflow:hidden;margin-bottom:10px;transition:border-color .2s}
+.question-card:hover{border-color:#c0bdba}
+.question-card.open{border-color:var(--accent)}
+.question-header{padding:14px 18px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;user-select:none;gap:10px}
+.question-header:hover{background:var(--bg3)}
+.question-text{font-size:14px;font-weight:500;color:var(--ink);flex:1;line-height:1.4}
+.question-type{font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;flex-shrink:0;letter-spacing:.3px}
+.behavioral{background:#e8f0ff;color:#1a1aff}
+.technical{background:#fef3d0;color:#9a6500}
+.situational{background:#d4f7e8;color:#0a7a45}
+.q-chevron{font-size:16px;color:var(--ink3);transition:transform .25s;flex-shrink:0}
+.question-card.open .q-chevron{transform:rotate(180deg)}
+.question-body{display:none;padding:14px 18px;border-top:1px solid var(--bg3);font-size:13px;line-height:1.75;color:var(--ink2);background:var(--bg)}
+.question-card.open .question-body{display:block}
+
+/* CHAT */
+.chat-wrap{background:var(--bg2);border:1.5px solid #e0deda;border-radius:var(--card-r);display:flex;flex-direction:column}
+.chat-messages{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:14px;scroll-behavior:smooth}
+.msg{max-width:82%;animation:fadeUp .2s ease}
+.msg-ai{align-self:flex-start}
+.msg-user{align-self:flex-end}
+.msg-bubble{padding:12px 16px;border-radius:14px;font-size:14px;line-height:1.65}
+.msg-ai .msg-bubble{background:var(--bg3);color:var(--ink);border-bottom-left-radius:4px}
+.msg-user .msg-bubble{background:var(--ink);color:#fff;border-bottom-right-radius:4px}
+.msg-label{font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--ink3);margin-bottom:4px}
+.chat-input-row{display:flex;gap:10px;padding:14px 20px;border-top:1px solid var(--bg3);background:var(--bg2);border-radius:0 0 var(--card-r) var(--card-r)}
+.chat-input-row input{flex:1;font-family:var(--font-body);font-size:14px;padding:10px 14px;border:1.5px solid #e0deda;border-radius:10px;background:var(--bg);color:var(--ink);outline:none;transition:border-color .2s}
+.chat-input-row input:focus{border-color:var(--accent)}
+.chat-send{background:var(--ink);color:#fff;border:none;border-radius:10px;width:40px;height:40px;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .2s}
+.chat-send:hover{background:var(--accent)}
+.typing-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ink3);animation:blink 1.2s infinite;margin:0 1px}
+.typing-dot:nth-child(2){animation-delay:.2s}
+.typing-dot:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,80%,100%{opacity:.2}40%{opacity:1}}
+
+/* TREND CHART */
+.trend-bars{display:flex;align-items:flex-end;gap:5px;height:80px;margin:12px 0 4px}
+.trend-bar{flex:1;border-radius:4px 4px 0 0;min-height:4px;transition:height .8s ease;cursor:pointer}
+.trend-bar:hover{filter:brightness(1.12)}
+.trend-labels{display:flex;gap:5px}
+.trend-label{flex:1;text-align:center;font-size:9px;color:var(--ink3)}
+
+/* LOADING */
+.loading-wrap{display:flex;flex-direction:column;align-items:center;gap:14px;padding:32px}
+.spinner{width:32px;height:32px;border:3px solid var(--bg3);border-top:3px solid var(--accent);border-radius:50%;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-txt{font-size:13px;color:var(--ink3)}
+
+/* MISC UTILITIES */
+.text-accent{color:var(--accent)}
+.text-muted{color:var(--ink3)}
+.fw7{font-weight:700}
+.mb8{margin-bottom:8px}
+.mb12{margin-bottom:12px}
+.mb16{margin-bottom:16px}
+.mb20{margin-bottom:20px}
+.mt8{margin-top:8px}
+.mt12{margin-top:12px}
+.mt16{margin-top:16px}
+.f13{font-size:13px}
+.f12{font-size:12px}
+.lh17{line-height:1.7}
+.ink2{color:var(--ink2)}
+
+/* SALARY TRACK */
+.salary-range-track{position:relative;height:10px;background:var(--bg3);border-radius:5px;margin:28px 0 8px}
+.salary-range-fill{position:absolute;top:0;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--accent3),var(--accent));opacity:.35}
+.salary-median-dot{position:absolute;top:50%;transform:translate(-50%,-50%);width:14px;height:14px;border-radius:50%;background:var(--accent);border:3px solid var(--bg2);box-shadow:0 0 0 2px var(--accent)}
+.salary-median-label{position:absolute;top:-22px;transform:translateX(-50%);font-size:10px;font-weight:700;color:var(--accent);white-space:nowrap}
+.salary-edge-label{position:absolute;top:-18px;font-size:10px;color:var(--ink3)}
+
+/* COMPANY ROW */
+.company-row{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--bg3)}
+.company-row:last-child{border:none}
+.company-logo-circle{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0;color:#fff}
+
+/* QUICK ACTION GRID */
+.quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.quick-btn{background:var(--bg3);border:1.5px solid #e0deda;border-radius:10px;padding:12px 14px;font-size:13px;font-weight:500;color:var(--ink2);cursor:pointer;text-align:left;transition:all .2s;font-family:var(--font-body)}
+.quick-btn:hover{background:var(--bg2);border-color:var(--accent);color:var(--ink)}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .metrics-row{grid-template-columns:repeat(2,1fr)}
+  .three-col{grid-template-columns:1fr 1fr}
+}
+@media(max-width:680px){
+  .metrics-row,.two-col,.three-col{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  nav{padding:12px 16px}
+  .page{padding:16px}
+  .hero h1{font-size:32px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Career<span>IQ</span></div>
+  <div class="nav-tabs" id="navTabs">
+    <button class="nav-tab" data-page="home">Dashboard</button>
+    <button class="nav-tab" data-page="jobs">Job Matches</button>
+    <button class="nav-tab" data-page="skills">Skill Gap</button>
+    <button class="nav-tab" data-page="resume">Resume & ATS</button>
+    <button class="nav-tab" data-page="interview">Interview Prep</button>
+    <button class="nav-tab" data-page="advisor">AI Advisor</button>
+  </div>
+  <div class="nav-right">
+    <span class="badge-live">● LIVE</span>
+    <button class="btn btn-ghost btn-sm" onclick="switchPage('onboard')">Edit Profile</button>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════ ONBOARDING ═══════════════════════════════════════ -->
+<div class="page active" id="page-onboard">
+  <div class="hero">
+    <div class="hero-eyebrow">Career Intelligence Platform</div>
+    <h1>Your personal<br><em>career advisor</em></h1>
+    <p>Fusing real-time job market data, skill-gap intelligence, and personalized AI coaching — built for serious career movers.</p>
+    <div class="hero-badges">
+      <span class="hero-badge">🎯 Role Match Scoring</span>
+      <span class="hero-badge">📊 Skill Gap Analysis</span>
+      <span class="hero-badge">💰 Salary Intelligence</span>
+      <span class="hero-badge">📄 ATS Optimizer</span>
+      <span class="hero-badge">🤖 AI Career Advisor</span>
+    </div>
+  </div>
+  <div class="profile-card">
+    <h3>Build your career profile</h3>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="p_name" placeholder="Alex Johnson" value="Alex Johnson"/>
+      </div>
+      <div class="form-group">
+        <label>Current Role</label>
+        <input type="text" id="p_role" placeholder="e.g. Software Engineer" value="Software Engineer"/>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Years of Experience</label>
+        <select id="p_exp">
+          <option>0–1 years</option>
+          <option>1–3 years</option>
+          <option selected>3–5 years</option>
+          <option>5–10 years</option>
+          <option>10+ years</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Target Role</label>
+        <input type="text" id="p_target" placeholder="e.g. Senior Engineer" value="Senior Software Engineer"/>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Location</label>
+        <input type="text" id="p_loc" placeholder="City, Country" value="San Francisco, CA"/>
+      </div>
+      <div class="form-group">
+        <label>Salary Expectation ($/yr)</label>
+        <input type="text" id="p_salary" placeholder="e.g. 120,000" value="160,000"/>
+      </div>
+    </div>
+    <div class="form-group mb16">
+      <label>Your Skills</label>
+      <div class="skills-input-row" id="skillsWrap">
+        <span class="skill-tag">Python <button onclick="removeSkill(this)">×</button></span>
+        <span class="skill-tag">React <button onclick="removeSkill(this)">×</button></span>
+        <span class="skill-tag">SQL <button onclick="removeSkill(this)">×</button></span>
+        <span class="skill-tag">Node.js <button onclick="removeSkill(this)">×</button></span>
+        <span class="skill-tag">AWS <button onclick="removeSkill(this)">×</button></span>
+        <span class="skill-tag">TypeScript <button onclick="removeSkill(this)">×</button></span>
+        <span class="skill-tag">Docker <button onclick="removeSkill(this)">×</button></span>
+        <button class="skill-add" onclick="addSkillPrompt()">+ Add skill</button>
+      </div>
+    </div>
+    <div class="form-group mb20">
+      <label>Resume Summary / Key Achievements</label>
+      <textarea id="p_resume" placeholder="Paste your resume summary or key achievements...">Led migration of legacy monolith to microservices, reducing deployment time by 60%. Built real-time analytics dashboard used by 50k+ users. Mentored 3 junior engineers. Published 2 open-source packages with 1k+ stars. Reduced infrastructure costs by 35% through cloud optimization.</textarea>
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:12px;">
+      <button class="btn btn-primary" onclick="analyzeProfile()">Analyze My Profile →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ DASHBOARD ═══════════════════════════════════════ -->
+<div class="page" id="page-home">
+  <div class="dash-header">
+    <div>
+      <h2 id="dash-greeting">Welcome back, Alex 👋</h2>
+      <p id="dash-sub">Here's your career intelligence snapshot for today.</p>
+    </div>
+    <button class="btn btn-accent btn-sm" onclick="loadDashboard()">↻ Refresh Analysis</button>
+  </div>
+  <!-- Metrics Row -->
+  <div class="metrics-row">
+    <div class="metric-card">
+      <div class="metric-label">Hire Probability</div>
+      <div class="metric-val text-accent" id="m-hire">78%</div>
+      <div class="metric-sub">for target role</div>
+      <div class="metric-change up">↑ +5% this week</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Market Fit Score</div>
+      <div class="metric-val" id="m-fit">84</div>
+      <div class="metric-sub">out of 100</div>
+      <div class="metric-change up">↑ Strong match</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Salary Benchmark</div>
+      <div class="metric-val" id="m-sal">$162k</div>
+      <div class="metric-sub">market median</div>
+      <div class="metric-change up">↑ +8% YoY</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Open Matches</div>
+      <div class="metric-val" id="m-jobs">47</div>
+      <div class="metric-sub">live job postings</div>
+      <div class="metric-change neutral">12 new today</div>
+    </div>
+  </div>
+  <!-- Row 2 -->
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title">Top Skill Gaps <span>vs. target role</span></div>
+      <div id="dash-skills"></div>
+      <button class="btn btn-ghost btn-sm mt12" onclick="switchPage('skills')">View Full Analysis →</button>
+    </div>
+    <div class="card">
+      <div class="card-title">Hiring Probability <span>breakdown</span></div>
+      <div style="text-align:center;margin-bottom:8px">
+        <div style="font-family:var(--font-head);font-size:48px;font-weight:800;color:var(--accent);line-height:1" id="dash-prob-num">78%</div>
+        <div class="f12 text-muted mt8">chance of landing an interview</div>
+      </div>
+      <div class="prob-bar"><div class="prob-fill" id="prob-fill" style="width:0%"></div></div>
+      <ul class="prob-factors" id="prob-factors">
+        <li class="prob-factor pos-f">Strong open-source portfolio (+12%)</li>
+        <li class="prob-factor pos-f">4 yrs exp matches most requirements</li>
+        <li class="prob-factor neg-f">Missing: Kubernetes, Go (-8%)</li>
+        <li class="prob-factor neg-f">ATS score 64/100 needs improvement (-6%)</li>
+        <li class="prob-factor neu-f">Location matches 82% of postings</li>
+      </ul>
+    </div>
+  </div>
+  <!-- Row 3 -->
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title">Salary Intelligence <span>market range</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px">
+        <div>
+          <div class="f12 text-muted" style="text-transform:uppercase;letter-spacing:.5px">Your Target</div>
+          <div style="font-family:var(--font-head);font-size:26px;font-weight:800">$160k</div>
+        </div>
+        <div style="text-align:right">
+          <div class="f12 text-muted" style="text-transform:uppercase;letter-spacing:.5px">Market Median</div>
+          <div style="font-family:var(--font-head);font-size:26px;font-weight:800;color:var(--accent)">$162k</div>
+        </div>
+      </div>
+      <div class="salary-range-track">
+        <div class="salary-range-fill" style="left:10%;width:80%"></div>
+        <div class="salary-edge-label" style="left:10%">$110k</div>
+        <div class="salary-edge-label" style="right:10%;left:auto">$230k</div>
+        <div class="salary-median-dot" style="left:50%"></div>
+        <div class="salary-median-label" style="left:50%">P50 Median</div>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:16px">
+        <span class="f12 text-muted">P10: $110k</span>
+        <span class="f12 text-muted">P50: $162k</span>
+        <span class="f12 text-muted">P90: $230k</span>
+      </div>
+      <div style="display:flex;gap:10px">
+        <div style="flex:1;background:var(--bg3);border-radius:9px;padding:10px 12px">
+          <div class="f12 text-muted mb8">Top of Band</div>
+          <div style="font-weight:700;font-size:15px">$195k</div>
+          <div class="f12 text-muted">FAANG companies</div>
+        </div>
+        <div style="flex:1;background:#d4f7e8;border-radius:9px;padding:10px 12px">
+          <div style="font-size:11px;font-weight:700;color:#0a7a45;margin-bottom:4px">NEGOTIATION ROOM</div>
+          <div style="font-weight:700;font-size:15px;color:#0a7a45">+$22k above target</div>
+          <div class="f12" style="color:#0a7a45">strong market position</div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Market Demand Trend <span>6-month view</span></div>
+      <div class="f13 ink2 mb8">Senior SWE job postings in your area</div>
+      <div class="trend-bars" id="trendBars"></div>
+      <div class="trend-labels" id="trendLabels"></div>
+      <div style="display:flex;gap:10px;margin-top:14px">
+        <div style="flex:1;background:#d4f7e8;border-radius:9px;padding:10px 12px">
+          <div style="font-size:10px;font-weight:700;color:#0a7a45;letter-spacing:.5px;margin-bottom:3px">DEMAND</div>
+          <div style="font-size:14px;font-weight:700;color:#0a7a45">↑ 23% YoY</div>
+        </div>
+        <div style="flex:1;background:#e8f0ff;border-radius:9px;padding:10px 12px">
+          <div style="font-size:10px;font-weight:700;color:#1a1aff;letter-spacing:.5px;margin-bottom:3px">COMPETITION</div>
+          <div style="font-size:14px;font-weight:700;color:#1a1aff">↓ 8% vs 2024</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- AI Insight -->
+  <div class="card">
+    <div class="card-title">AI Career Advisor Insight <span>personalized for you</span></div>
+    <div id="ai-insight-text">
+      <div class="loading-wrap"><div class="spinner"></div><div class="loading-txt">Generating your personalized insight...</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ JOB MATCHES ═══════════════════════════════════════ -->
+<div class="page" id="page-jobs">
+  <div class="dash-header">
+    <div>
+      <h2>Job Matches</h2>
+      <p id="jobs-count">Showing top matches based on your profile</p>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <select id="jobFilter" style="font-family:var(--font-body);font-size:13px;padding:8px 12px;border:1.5px solid #e0deda;border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer">
+        <option value="all">All matches</option>
+        <option value="remote">Remote only</option>
+        <option value="high">90%+ match</option>
+      </select>
+      <button class="btn btn-accent btn-sm" onclick="loadJobs()">↻ Refresh</button>
+    </div>
+  </div>
+  <div class="two-col" style="align-items:start">
+    <div id="jobsList"></div>
+    <div id="jobDetail" style="position:sticky;top:80px">
+      <div class="card" style="text-align:center;padding:48px 24px;color:var(--ink3)">
+        <div style="font-size:48px;margin-bottom:16px">🎯</div>
+        <div style="font-size:14px;line-height:1.6">Select a job to see<br/>detailed match analysis & AI coaching</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ SKILL GAP ═══════════════════════════════════════ -->
+<div class="page" id="page-skills">
+  <div class="dash-header">
+    <div>
+      <h2>Skill Gap Analysis</h2>
+      <p id="skills-sub">vs. Senior Software Engineer requirements in the current market</p>
+    </div>
+  </div>
+  <div class="three-col">
+    <div class="card">
+      <div class="card-title">Your Strengths ✓</div>
+      <div id="strengths-list"></div>
+    </div>
+    <div class="card">
+      <div class="card-title" style="color:var(--ink)">Critical Gaps <span style="color:#c0143c">High priority</span></div>
+      <div id="gaps-high"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Nice to Have <span>Medium priority</span></div>
+      <div id="gaps-med"></div>
+    </div>
+  </div>
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title">Skill Match — Top Companies</div>
+      <div id="company-match"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">AI 90-Day Learning Path</div>
+      <div id="ai-learning">
+        <div class="loading-wrap"><div class="spinner"></div><div class="loading-txt">Building your roadmap...</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ RESUME & ATS ═══════════════════════════════════════ -->
+<div class="page" id="page-resume">
+  <div class="dash-header">
+    <div>
+      <h2>Resume & ATS Optimizer</h2>
+      <p>AI-powered resume analysis against real applicant tracking systems</p>
+    </div>
+    <button class="btn btn-accent btn-sm" onclick="runAtsAnalysis()">↻ Re-analyze</button>
+  </div>
+  <div class="two-col">
+    <div>
+      <div class="card mb16">
+        <div class="card-title">ATS Compatibility Score</div>
+        <div style="display:flex;align-items:center;gap:24px">
+          <div style="position:relative;width:96px;height:96px;flex-shrink:0">
+            <svg width="96" height="96" viewBox="0 0 96 96">
+              <circle cx="48" cy="48" r="40" fill="none" stroke="#eeecea" stroke-width="9"/>
+              <circle cx="48" cy="48" r="40" fill="none" stroke="#1a1aff" stroke-width="9"
+                stroke-dasharray="251.33" id="ats-ring"
+                stroke-dashoffset="90.48"
+                stroke-linecap="round" transform="rotate(-90 48 48)"/>
+            </svg>
+            <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-size:22px;font-weight:800" id="ats-score-num">64</div>
+          </div>
+          <div>
+            <div class="f13 ink2 mb8">Your resume passes <strong>64%</strong> of ATS filters. Fixing flagged issues could push this to <strong>85+</strong>.</div>
+            <div style="display:flex;gap:10px">
+              <span style="background:#fde8ec;color:#c0143c;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px">3 Errors</span>
+              <span style="background:#fef3d0;color:#9a6500;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px">2 Warnings</span>
+              <span style="background:#d4f7e8;color:#0a7a45;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px">2 Good</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">ATS Issues Found</div>
+        <ul class="ats-issues" id="ats-issues-list"></ul>
+      </div>
+    </div>
+    <div>
+      <div class="card mb16">
+        <div class="card-title">Keyword Match Analysis <span>vs. job descriptions</span></div>
+        <div class="f12 text-muted mb8">Scanned top 50 postings for Senior Software Engineer</div>
+        <div style="font-size:11px;font-weight:700;color:#0a7a45;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px">✓ Found in your resume</div>
+        <div class="keyword-grid" id="kw-match"></div>
+        <hr class="divider"/>
+        <div style="font-size:11px;font-weight:700;color:#c0143c;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px">✗ Missing keywords</div>
+        <div class="keyword-grid" id="kw-miss"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">AI Rewrite Suggestions</div>
+        <div id="resume-suggestions">
+          <div class="loading-wrap"><div class="spinner"></div><div class="loading-txt">Analyzing your resume...</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ INTERVIEW PREP ═══════════════════════════════════════ -->
+<div class="page" id="page-interview">
+  <div class="dash-header">
+    <div>
+      <h2>Interview Prep Plan</h2>
+      <p id="interview-sub">Personalized questions & answers for Senior Software Engineer roles</p>
+    </div>
+  </div>
+  <div class="two-col" style="align-items:start">
+    <div>
+      <div class="card mb16">
+        <div class="card-title">Readiness Score</div>
+        <div style="display:flex;gap:0;margin-bottom:4px">
+          <div style="flex:1;text-align:center;padding:8px 0">
+            <div style="font-family:var(--font-head);font-size:30px;font-weight:800;color:#0a7a45">8/10</div>
+            <div class="f12 text-muted mt8">Behavioral</div>
+          </div>
+          <div style="flex:1;text-align:center;padding:8px 0;border-left:1px solid var(--bg3);border-right:1px solid var(--bg3)">
+            <div style="font-family:var(--font-head);font-size:30px;font-weight:800;color:var(--gold)">6/10</div>
+            <div class="f12 text-muted mt8">Technical</div>
+          </div>
+          <div style="flex:1;text-align:center;padding:8px 0">
+            <div style="font-family:var(--font-head);font-size:30px;font-weight:800;color:#c0143c">5/10</div>
+            <div class="f12 text-muted mt8">System Design</div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Question Bank <span>click to expand answers</span></div>
+        <div id="questionBank"></div>
+      </div>
+    </div>
+    <div style="position:sticky;top:80px">
+      <div class="card-title" style="padding:0 0 12px 0">AI Mock Interviewer</div>
+      <div class="chat-wrap" style="height:530px">
+        <div class="chat-messages" id="mockMsgs">
+          <div class="msg msg-ai">
+            <div class="msg-label">AI Interviewer</div>
+            <div class="msg-bubble">Hi! I'm your AI interviewer for a Senior Software Engineer role. Let's begin:<br/><br/><strong>"Tell me about yourself and why you're pursuing this role."</strong><br/><br/>Give me a 2-minute answer — focus on your most impactful projects.</div>
+          </div>
+        </div>
+        <div class="chat-input-row">
+          <input type="text" id="mockInput" placeholder="Type your answer..." onkeydown="if(event.key==='Enter')sendMockAnswer()"/>
+          <button class="chat-send" onclick="sendMockAnswer()">→</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ AI ADVISOR ═══════════════════════════════════════ -->
+<div class="page" id="page-advisor">
+  <div class="dash-header">
+    <div>
+      <h2>AI Career Advisor</h2>
+      <p>Ask anything — market trends, salary negotiation, career pivots, job strategy</p>
+    </div>
+  </div>
+  <div class="two-col" style="align-items:start">
+    <div>
+      <div class="card mb16">
+        <div class="card-title">Quick Actions</div>
+        <div class="quick-grid">
+          <button class="quick-btn" onclick="sendAdvisorMsg('What are the top 3 skills I should learn in the next 90 days to get promoted to Senior level?')">📚 90-day learning roadmap</button>
+          <button class="quick-btn" onclick="sendAdvisorMsg('How can I realistically improve my hiring probability for Senior Software Engineer roles?')">📈 Improve hire probability</button>
+          <button class="quick-btn" onclick="sendAdvisorMsg('What companies in SF are actively hiring Senior Engineers and are remote-friendly?')">🏢 Find target companies</button>
+          <button class="quick-btn" onclick="sendAdvisorMsg('How should I negotiate my salary offer for a Senior Software Engineer role at a Series B startup?')">💰 Salary negotiation script</button>
+          <button class="quick-btn" onclick="sendAdvisorMsg('Rewrite my LinkedIn headline and summary to attract more recruiter messages for Senior SWE roles.')">💼 LinkedIn optimization</button>
+          <button class="quick-btn" onclick="sendAdvisorMsg('Should I pivot toward AI/ML Engineering given my current Python and cloud skills? Analyze the market opportunity.')">🤖 Career pivot analysis</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Market Intelligence</div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div style="background:var(--bg3);border-radius:10px;padding:12px 14px">
+            <div style="font-size:11px;font-weight:700;color:var(--ink3);margin-bottom:5px;letter-spacing:.5px">🔥 HOT SKILLS RIGHT NOW</div>
+            <div class="f13 ink2 lh17">Rust, Go, Kubernetes, LLM fine-tuning, MLOps, WebAssembly, Platform Engineering</div>
+          </div>
+          <div style="background:var(--bg3);border-radius:10px;padding:12px 14px">
+            <div style="font-size:11px;font-weight:700;color:var(--ink3);margin-bottom:5px;letter-spacing:.5px">📉 DECLINING DEMAND</div>
+            <div class="f13 ink2 lh17">jQuery, PHP monoliths, Salesforce Admin, legacy DevOps tooling</div>
+          </div>
+          <div style="background:#e8f0ff;border-radius:10px;padding:12px 14px">
+            <div style="font-size:11px;font-weight:700;color:#1a1aff;margin-bottom:5px;letter-spacing:.5px">💡 MARKET INSIGHT</div>
+            <div class="f13 lh17" style="color:#1a1aff">AI/ML-adjacent engineers earn 18–35% salary premium over traditional SWEs in 2025. Python + cloud = strong foundation to pivot.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="chat-wrap" style="height:600px">
+        <div class="chat-messages" id="advisorMsgs">
+          <div class="msg msg-ai">
+            <div class="msg-label">CareerIQ Advisor</div>
+            <div class="msg-bubble">Hi! I'm your personal AI career advisor powered by real labor market data. I've analyzed your profile — <strong>4 years as a Software Engineer</strong>, targeting <strong>Senior SWE</strong> in San Francisco.<br/><br/>I can help with salary negotiation, learning roadmaps, interview strategy, LinkedIn optimization, and career pivots. What's your biggest challenge right now?</div>
+          </div>
+        </div>
+        <div class="chat-input-row">
+          <input type="text" id="advisorInput" placeholder="Ask your career advisor anything..." onkeydown="if(event.key==='Enter')sendAdvisorMsg()"/>
+          <button class="chat-send" onclick="sendAdvisorMsg()">→</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════════════
+//  CONFIG & STATE
+// ══════════════════════════════════════════════════════
+const API_URL = "https://api.anthropic.com/v1/messages";
+const MODEL   = "claude-sonnet-4-20250514";
+
+let profile = {
+  name: "Alex Johnson",
+  role: "Software Engineer",
+  exp:  "3–5 years",
+  target: "Senior Software Engineer",
+  location: "San Francisco, CA",
+  salary: "160,000",
+  skills: ["Python","React","SQL","Node.js","AWS","TypeScript","Docker"],
+  resume: "Led migration of legacy monolith to microservices, reducing deployment time by 60%. Built real-time analytics dashboard used by 50k+ users. Mentored 3 junior engineers. Published 2 open-source packages with 1k+ stars. Reduced infrastructure costs by 35% through cloud optimization."
+};
+
+let mockHistory    = [];
+let advisorHistory = [];
+let jobsInitialized   = false;
+let skillsInitialized = false;
+let resumeInitialized = false;
+let interviewInitialized = false;
+
+// ══════════════════════════════════════════════════════
+//  CLAUDE API
+// ══════════════════════════════════════════════════════
+async function callClaude(system, user, maxTok = 800) {
+  try {
+    const res = await fetch(API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: MODEL,
+        max_tokens: maxTok,
+        system,
+        messages: [{ role: "user", content: user }]
+      })
+    });
+    const data = await res.json();
+    if (data.error) return "⚠️ " + data.error.message;
+    return data.content?.[0]?.text || "No response received.";
+  } catch (e) {
+    return "⚠️ Connection error. Please check your API key and try again.";
+  }
+}
+
+// ══════════════════════════════════════════════════════
+//  NAVIGATION
+// ══════════════════════════════════════════════════════
+document.getElementById("navTabs").addEventListener("click", e => {
+  const tab = e.target.closest(".nav-tab");
+  if (!tab) return;
+  switchPage(tab.dataset.page);
+});
+
+function switchPage(name) {
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll(".nav-tab").forEach(t => {
+    t.classList.toggle("active", t.dataset.page === name);
+  });
+  const pg = document.getElementById("page-" + name);
+  if (pg) pg.classList.add("active");
+
+  if (name === "home")      loadDashboard();
+  if (name === "jobs")      { if (!jobsInitialized) { loadJobs(); jobsInitialized = true; } }
+  if (name === "skills")    { if (!skillsInitialized) { loadSkills(); skillsInitialized = true; } }
+  if (name === "resume")    { if (!resumeInitialized) { loadResume(); resumeInitialized = true; } }
+  if (name === "interview") { if (!interviewInitialized) { loadInterview(); interviewInitialized = true; } }
+}
+
+// ══════════════════════════════════════════════════════
+//  ONBOARDING
+// ══════════════════════════════════════════════════════
+function removeSkill(btn) { btn.closest(".skill-tag").remove(); }
+
+function addSkillPrompt() {
+  const s = prompt("Enter a skill:");
+  if (!s || !s.trim()) return;
+  const wrap = document.getElementById("skillsWrap");
+  const addBtn = wrap.querySelector(".skill-add");
+  const tag = document.createElement("span");
+  tag.className = "skill-tag";
+  tag.innerHTML = s.trim() + ' <button onclick="removeSkill(this)">×</button>';
+  wrap.insertBefore(tag, addBtn);
+}
+
+function getSkillsFromDOM() {
+  return [...document.querySelectorAll("#skillsWrap .skill-tag")]
+    .map(t => t.textContent.trim().replace("×", "").trim())
+    .filter(Boolean);
+}
+
+function analyzeProfile() {
+  profile.name     = document.getElementById("p_name").value.trim()    || profile.name;
+  profile.role     = document.getElementById("p_role").value.trim()    || profile.role;
+  profile.exp      = document.getElementById("p_exp").value            || profile.exp;
+  profile.target   = document.getElementById("p_target").value.trim()  || profile.target;
+  profile.location = document.getElementById("p_loc").value.trim()     || profile.location;
+  profile.salary   = document.getElementById("p_salary").value.trim()  || profile.salary;
+  profile.skills   = getSkillsFromDOM();
+  profile.resume   = document.getElementById("p_resume").value.trim()  || profile.resume;
+
+  // reset lazy-init flags so pages re-render with new profile
+  jobsInitialized = skillsInitialized = resumeInitialized = interviewInitialized = false;
+  mockHistory = []; advisorHistory = [];
+
+  document.getElementById("dash-greeting").textContent = "Welcome back, " + profile.name.split(" ")[0] + " 👋";
+  document.getElementById("dash-sub").textContent = "Here's your career intelligence snapshot — personalized for " + profile.target + ".";
+  document.getElementById("skills-sub").textContent = "vs. " + profile.target + " requirements in the current market";
+  document.getElementById("interview-sub").textContent = "Personalized prep for " + profile.target + " roles";
+
+  // reset advisor chat greeting
+  const advisorMsgs = document.getElementById("advisorMsgs");
+  advisorMsgs.innerHTML = `<div class="msg msg-ai"><div class="msg-label">CareerIQ Advisor</div><div class="msg-bubble">Hi ${profile.name.split(" ")[0]}! I've updated my analysis for your new profile — <strong>${profile.role}</strong> targeting <strong>${profile.target}</strong> in ${profile.location}.<br/><br/>What would you like to tackle first?</div></div>`;
+
+  switchPage("home");
+}
+
+// ══════════════════════════════════════════════════════
+//  DASHBOARD
+// ══════════════════════════════════════════════════════
+let dashLoaded = false;
+
+function loadDashboard() {
+  dashLoaded = false;
+  renderDashSkills();
+  renderTrend();
+  animateProbBar();
+  generateDashInsight();
+}
+
+function renderDashSkills() {
+  const skills = [
+    { name: "Kubernetes", yours: 20, market: 90, gap: "high" },
+    { name: "Go",         yours: 10, market: 75, gap: "high" },
+    { name: "Sys Design", yours: 45, market: 85, gap: "med"  },
+    { name: "TypeScript", yours: 75, market: 85, gap: "low"  },
+  ];
+  const colors = { high: "#e24b4a", med: "#ef9f27", low: "#1d9e75" };
+  document.getElementById("dash-skills").innerHTML = skills.map(s => `
+    <div class="skill-row">
+      <div class="skill-name">${s.name}</div>
+      <div class="skill-bar-wrap">
+        <div class="skill-bar" style="width:0%;background:${colors[s.gap]}"
+          data-target="${s.yours}%"></div>
+      </div>
+      <div class="skill-pct">${s.yours}%</div>
+      <div class="skill-gap-badge gap-${s.gap}">${s.gap.toUpperCase()}</div>
+    </div>`).join("");
+  requestAnimationFrame(() => {
+    document.querySelectorAll("#dash-skills .skill-bar").forEach(b => {
+      b.style.width = b.dataset.target;
+    });
+  });
+}
+
+function animateProbBar() {
+  const fill = document.getElementById("prob-fill");
+  if (fill) { fill.style.width = "0%"; requestAnimationFrame(() => fill.style.width = "78%"); }
+}
+
+function renderTrend() {
+  const months = ["Nov","Dec","Jan","Feb","Mar","Apr"];
+  const vals   = [62, 58, 70, 75, 82, 89];
+  const max    = Math.max(...vals);
+  document.getElementById("trendBars").innerHTML = vals.map((v,i) =>
+    `<div class="trend-bar" title="${v}k postings" style="height:${Math.round(v/max*100)}%;background:${i===vals.length-1?'#1a1aff':'#b5d4f4'}"></div>`
+  ).join("");
+  document.getElementById("trendLabels").innerHTML = months.map(m =>
+    `<div class="trend-label">${m}</div>`
+  ).join("");
+}
+
+async function generateDashInsight() {
+  const el = document.getElementById("ai-insight-text");
+  el.innerHTML = '<div class="loading-wrap"><div class="spinner"></div><div class="loading-txt">Generating your personalized insight...</div></div>';
+  const sys = `You are CareerIQ, an elite career intelligence platform. Give sharp, specific, data-driven career insight in 3 short paragraphs. Be direct and actionable. Reference real companies, real salary figures, and real skill trends. No generic advice.`;
+  const msg = `Candidate: ${profile.name}, ${profile.role}, ${profile.exp}, targeting ${profile.target} in ${profile.location}. Skills: ${profile.skills.join(", ")}. Resume: ${profile.resume}. Salary target: $${profile.salary}. Give the single most important career insight for this person right now.`;
+  const res = await callClaude(sys, msg, 450);
+  el.innerHTML = `<div class="f13 ink2 lh17">${res.replace(/\n\n/g,"</p><p style='margin-top:10px'>").replace(/\n/g,"<br/>").replace(/^(.)/,"<p>$1")}</p></div>`;
+}
+
+// ══════════════════════════════════════════════════════
+//  JOB MATCHES
+// ══════════════════════════════════════════════════════
+const JOB_DATA = [
+  { id:1, title:"Senior Software Engineer",      company:"Stripe",       score:94, salary:"$175k – $230k", tags:["Remote","Fintech"],       desc:"Lead backend infrastructure for payment processing systems at global scale. Own reliability, performance, and engineering culture.",            match:"You match 9/10 core reqs. Only gap: Go." },
+  { id:2, title:"Staff Engineer",                company:"Figma",        score:88, salary:"$190k – $250k", tags:["Hybrid","Design Tools"],   desc:"Shape Figma's engineering culture and technical strategy. Drive cross-team architecture decisions.",                                         match:"Strong on React & TS. Missing: WebGL, design systems." },
+  { id:3, title:"Senior Full-Stack Engineer",    company:"Linear",       score:91, salary:"$160k – $210k", tags:["Remote","Productivity"],   desc:"Build the fastest project management tool on the web. Own features end-to-end from design to deployment.",                               match:"Excellent fit. Node.js + React + TypeScript stack is perfect." },
+  { id:4, title:"Senior Platform Engineer",      company:"Vercel",       score:86, salary:"$155k – $200k", tags:["Remote","DevOps"],         desc:"Build the global edge deployment platform powering modern web development.",                                                             match:"Good fit. AWS helps. Missing: Rust, edge computing." },
+  { id:5, title:"Senior ML Infrastructure Eng.", company:"Hugging Face", score:79, salary:"$170k – $220k", tags:["Remote","AI/ML"],          desc:"Scale ML training and serving infrastructure for the largest open AI model community.",                                                  match:"Partial. Python strong, but need ML frameworks." },
+  { id:6, title:"Senior Backend Engineer",       company:"Notion",       score:89, salary:"$165k – $215k", tags:["Hybrid","Productivity"],   desc:"Design and build the distributed data systems that power Notion's real-time collaborative editing.",                                     match:"Strong match. SQL + Node.js are core needs here." },
+];
+
+function loadJobs() {
+  const filter = document.getElementById("jobFilter")?.value || "all";
+  let jobs = [...JOB_DATA];
+  if (filter === "remote") jobs = jobs.filter(j => j.tags.includes("Remote"));
+  if (filter === "high")   jobs = jobs.filter(j => j.score >= 90);
+  document.getElementById("jobs-count").textContent =
+    `Showing ${jobs.length} matches for ${profile.target} — sorted by compatibility`;
+  document.getElementById("jobsList").innerHTML = jobs.map(j => `
+    <div class="job-card" id="jc-${j.id}" onclick="selectJob(${j.id})">
+      <div class="job-header">
+        <div>
+          <div class="job-title">${j.title}</div>
+          <div class="job-company">${j.company}</div>
+        </div>
+        <div style="text-align:right;flex-shrink:0">
+          <div class="match-score">${j.score}%</div>
+          <div class="match-label">Match</div>
+        </div>
+      </div>
+      <div class="job-salary">${j.salary}</div>
+      <div class="job-tags">
+        ${j.tags.map(t => `<span class="job-tag${t==="Remote"?" remote":""}">${t}</span>`).join("")}
+      </div>
+    </div>`).join("");
+}
+
+async function selectJob(id) {
+  document.querySelectorAll(".job-card").forEach(c => c.classList.remove("selected"));
+  document.getElementById("jc-" + id)?.classList.add("selected");
+  const job = JOB_DATA.find(j => j.id === id);
+  const detail = document.getElementById("jobDetail");
+  detail.innerHTML = `
+    <div class="card">
+      <div class="card-title">${job.title} <span style="color:var(--accent)">${job.score}% match</span></div>
+      <div class="f13 ink2 mb8"><strong>${job.company}</strong> &nbsp;·&nbsp; ${job.salary}</div>
+      <div class="f13 ink2 lh17 mb12">${job.desc}</div>
+      <div style="background:var(--bg3);border-radius:9px;padding:11px 14px;font-size:13px;color:var(--ink2);margin-bottom:16px">
+        <strong>Match analysis:</strong> ${job.match}
+      </div>
+      <div id="job-ai-detail">
+        <div class="loading-wrap"><div class="spinner"></div><div class="loading-txt">Generating coaching...</div></div>
+      </div>
+    </div>`;
+  const sys = `You are CareerIQ. Given a candidate profile and a specific job, produce exactly 3 bullet points:
+1. What to EMPHASIZE in the application (specific, not generic)
+2. The ONE skill gap to address before applying (with a specific resource)
+3. A powerful INTERVIEW talking point from their background
+Format each as: • [Label]: [Specific advice]. Keep it sharp and actionable.`;
+  const msg = `Candidate: ${profile.name}, ${profile.role}, ${profile.exp}. Skills: ${profile.skills.join(", ")}. Resume: ${profile.resume}.
+Target: ${job.title} at ${job.company}. Description: ${job.desc}. Match notes: ${job.match}`;
+  const res = await callClaude(sys, msg, 350);
+  document.getElementById("job-ai-detail").innerHTML = `
+    <div class="f13 ink2 lh17 mb12">${res.replace(/\n/g,"<br/>")}</div>
+    <button class="btn btn-accent btn-sm" style="width:100%" onclick="alert('In a live app, this would open the application portal for ${job.company}!')">Apply to ${job.company} →</button>`;
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  document.getElementById("jobFilter")?.addEventListener("change", loadJobs);
+});
+
+// ══════════════════════════════════════════════════════
+//  SKILL GAP
+// ══════════════════════════════════════════════════════
+const SKILL_DATA = {
+  strengths: [
+    { name:"React",      pct:85 },
+    { name:"Python",     pct:82 },
+    { name:"Node.js",    pct:78 },
+    { name:"SQL",        pct:80 },
+    { name:"TypeScript", pct:75 },
+    { name:"AWS",        pct:70 },
+    { name:"Docker",     pct:65 },
+  ],
+  high: [
+    { name:"Kubernetes",   pct:20 },
+    { name:"Go",           pct:10 },
+    { name:"System Design",pct:40 },
+  ],
+  med: [
+    { name:"Rust",      pct: 5 },
+    { name:"ML / AI",   pct:30 },
+    { name:"gRPC",      pct:20 },
+    { name:"Terraform", pct:35 },
+  ]
+};
+
+const COMPANY_MATCH = [
+  { name:"Linear",       match:91, color:"#1a1aff" },
+  { name:"Stripe",       match:88, color:"#6772e5" },
+  { name:"Notion",       match:86, color:"#0a0a0f" },
+  { name:"Figma",        match:83, color:"#f24e1e" },
+  { name:"Vercel",       match:82, color:"#0a0a0f" },
+  { name:"Hugging Face", match:79, color:"#ff9d00" },
+];
+
+function mkSkillBar(name, pct, color) {
+  return `<div class="skill-row">
+    <div class="skill-name">${name}</div>
+    <div class="skill-bar-wrap">
+      <div class="skill-bar" style="width:0%;background:${color}" data-target="${pct}%"></div>
+    </div>
+    <div class="skill-pct">${pct}%</div>
+  </div>`;
+}
+
+function loadSkills() {
+  document.getElementById("strengths-list").innerHTML =
+    SKILL_DATA.strengths.map(s => mkSkillBar(s.name, s.pct, "#1d9e75")).join("");
+  document.getElementById("gaps-high").innerHTML =
+    SKILL_DATA.high.map(s => mkSkillBar(s.name, s.pct, "#e24b4a")).join("");
+  document.getElementById("gaps-med").innerHTML =
+    SKILL_DATA.med.map(s => mkSkillBar(s.name, s.pct, "#ef9f27")).join("");
+
+  document.getElementById("company-match").innerHTML = COMPANY_MATCH.map(c => `
+    <div class="company-row">
+      <div class="company-logo-circle" style="background:${c.color}">${c.name[0]}</div>
+      <div class="skill-name" style="width:100px">${c.name}</div>
+      <div class="skill-bar-wrap">
+        <div class="skill-bar" style="width:0%;background:#1a1aff" data-target="${c.match}%"></div>
+      </div>
+      <div class="skill-pct">${c.match}%</div>
+    </div>`).join("");
+
+  requestAnimationFrame(() => {
+    document.querySelectorAll(".skill-bar[data-target]").forEach(b => {
+      b.style.width = b.dataset.target;
+    });
+  });
+
+  generateLearningPath();
+}
+
+async function generateLearningPath() {
+  const el = document.getElementById("ai-learning");
+  const sys = `You are CareerIQ. Create a tight, prioritized 90-day learning plan. Format as weekly milestones:
+Week 1–2: [Skill] — [Specific course/book/project]
+Continue for 5–6 milestones total. Use REAL resource names (e.g. "Kubernetes Up & Running (O'Reilly)", "TechLead's System Design course"). Be ultra-specific.`;
+  const msg = `Candidate targeting ${profile.target}. Strong in: ${profile.skills.join(", ")}. Critical gaps: Kubernetes, Go, System Design. Nice-to-have gaps: Rust, ML/AI, gRPC.`;
+  const res = await callClaude(sys, msg, 500);
+  el.innerHTML = `<div class="f13 ink2 lh17">${res.replace(/\n/g,"<br/>")}</div>`;
+}
+
+// ══════════════════════════════════════════════════════
+//  RESUME & ATS
+// ══════════════════════════════════════════════════════
+const ATS_ISSUES = [
+  { type:"error", icon:"✗", text:"No quantified metrics in top 3 bullets — ATS ranks these lower" },
+  { type:"error", icon:"✗", text:"Missing high-frequency keywords: 'distributed systems', 'CI/CD pipeline', 'scalability'" },
+  { type:"error", icon:"✗", text:"Possible table/column layout — many ATS parsers fail on these" },
+  { type:"warn",  icon:"⚠", text:"Non-standard section headers detected — use 'Work Experience', 'Education'" },
+  { type:"warn",  icon:"⚠", text:"File may contain graphics/icons — strip all non-text elements for ATS" },
+  { type:"ok",    icon:"✓", text:"Strong action verbs: Led, Built, Reduced, Mentored, Published" },
+  { type:"ok",    icon:"✓", text:"Good estimated length: ~1.5 pages, appropriate for experience level" },
+];
+const KW_MATCH = ["Python","React","Node.js","AWS","TypeScript","SQL","REST API","Git","Agile","Microservices","Docker"];
+const KW_MISS  = ["Kubernetes","Go","System Design","CI/CD","gRPC","Distributed Systems","Scalability","IaC","SLO/SLA"];
+
+function loadResume() {
+  document.getElementById("ats-issues-list").innerHTML = ATS_ISSUES.map(i =>
+    `<li class="ats-issue ${i.type}"><span class="ats-issue-icon">${i.icon}</span><span>${i.text}</span></li>`
+  ).join("");
+  document.getElementById("kw-match").innerHTML = KW_MATCH.map(k => `<span class="kw-match">${k}</span>`).join("");
+  document.getElementById("kw-miss").innerHTML  = KW_MISS.map(k =>  `<span class="kw-miss">${k}</span>`).join("");
+  generateResumeSuggestions();
+}
+
+async function runAtsAnalysis() {
+  resumeInitialized = false;
+  document.getElementById("resume-suggestions").innerHTML =
+    '<div class="loading-wrap"><div class="spinner"></div><div class="loading-txt">Re-analyzing...</div></div>';
+  await generateResumeSuggestions();
+}
+
+async function generateResumeSuggestions() {
+  const el = document.getElementById("resume-suggestions");
+  const sys = `You are an expert resume writer and ATS specialist. Provide exactly 4 specific rewrite suggestions. Each must have a BEFORE and AFTER example. Format:
+• [Issue type]: "[BEFORE text]" → "[AFTER text with improvement]"
+Be surgical and specific — real text rewrites, not generic advice.`;
+  const msg = `Resume for ${profile.name}, ${profile.role} targeting ${profile.target}. Skills: ${profile.skills.join(", ")}. Summary: ${profile.resume}. ATS score: 64/100. Missing: Kubernetes, Go, System Design, CI/CD, Distributed Systems.`;
+  const res = await callClaude(sys, msg, 600);
+  el.innerHTML = `<div class="f13 ink2 lh17">${res.replace(/\n/g,"<br/>")}</div>`;
+}
+
+// ══════════════════════════════════════════════════════
+//  INTERVIEW PREP
+// ══════════════════════════════════════════════════════
+const QUESTIONS = [
+  {
+    q:    "Tell me about a time you led a major technical migration.",
+    type: "behavioral",
+    ans:  "Use STAR format. Situation: legacy monolith causing slow deploys. Task: migrate to microservices without downtime. Action: phased migration, feature flags, rollback plan, team coordination. Result: 60% faster deployments. Key: quantify the impact and mention team leadership."
+  },
+  {
+    q:    "Design a URL shortener like bit.ly at scale.",
+    type: "technical",
+    ans:  "Cover: (1) Requirements — 100M URLs, 1B redirects/day. (2) Architecture — load balancer → API layer → Redis cache → Cassandra/DynamoDB. (3) Hashing — base62 encoding, collision handling. (4) Analytics — async events to Kafka → ClickHouse. (5) Scaling — CDN for hot links, consistent hashing for DB shards."
+  },
+  {
+    q:    "How do you handle technical disagreements with senior engineers?",
+    type: "behavioral",
+    ans:  "Framework: (1) Understand their position fully before countering. (2) Present your case with data/prototypes, not opinion. (3) Suggest a time-boxed spike to test both approaches. (4) Document the decision (ADR). (5) Commit fully once decided. Shows maturity — you can disagree without being difficult."
+  },
+  {
+    q:    "Explain the trade-offs between microservices and monoliths.",
+    type: "technical",
+    ans:  "Monolith: simpler ops, lower latency, easy transactions, great for early-stage. Microservices: independent scaling, team autonomy, tech diversity, resilience — but: network overhead, distributed transactions (saga pattern), observability complexity. Best answer: start monolith, extract services as bounded contexts emerge (Strangler Fig pattern)."
+  },
+  {
+    q:    "Where do you see yourself in 5 years?",
+    type: "situational",
+    ans:  "Frame around: technical depth (Staff/Principal path), mentorship impact, and company mission. Be specific about the problem space you want to own. Avoid 'management' unless you mean it. Example: 'I want to be the engineer who can define the technical strategy for a core product area and grow the next generation of senior engineers.'"
+  },
+  {
+    q:    "How do you ensure system reliability at scale?",
+    type: "technical",
+    ans:  "Cover: SLOs/SLAs/error budgets, observability (structured logs, traces, metrics — OTel), circuit breakers (resilience4j / Hystrix), graceful degradation, chaos engineering (GameDay exercises), on-call culture, blameless post-mortems, and capacity planning. Mention a real example from your experience."
+  },
+];
+
+function loadInterview() {
+  document.getElementById("questionBank").innerHTML = QUESTIONS.map((q, i) => `
+    <div class="question-card" id="qc-${i}">
+      <div class="question-header" onclick="toggleQ(${i})">
+        <span class="question-type ${q.type}">${q.type}</span>
+        <span class="question-text">${q.q}</span>
+        <span class="q-chevron">⌄</span>
+      </div>
+      <div class="question-body">${q.ans}</div>
+    </div>`).join("");
+}
+
+function toggleQ(i) {
+  document.getElementById("qc-" + i)?.classList.toggle("open");
+}
+
+async function sendMockAnswer() {
+  const input = document.getElementById("mockInput");
+  const val   = input.value.trim();
+  if (!val) return;
+  input.value = "";
+  addMsg("mockMsgs", "user", val);
+  const typingId = addTyping("mockMsgs");
+  mockHistory.push({ role:"user", content:val });
+  const sys = `You are a Senior Engineering interviewer at a top-tier tech company (like Stripe or Linear). The candidate is ${profile.name}, a ${profile.role} targeting ${profile.target}. 
+Give brief, specific, honest feedback on their answer (2-3 sentences). Highlight one strength and one area to sharpen. Then ask the NEXT logical interview question. Keep your full response under 100 words.`;
+  const res = await callClaude(sys, `Conversation history: ${JSON.stringify(mockHistory.slice(-4))}. Candidate's latest answer: "${val}"`, 350);
+  removeTyping(typingId);
+  mockHistory.push({ role:"assistant", content:res });
+  addMsg("mockMsgs", "ai", res);
+}
+
+// ══════════════════════════════════════════════════════
+//  AI ADVISOR
+// ══════════════════════════════════════════════════════
+async function sendAdvisorMsg(preset) {
+  const input = document.getElementById("advisorInput");
+  const val   = preset || input.value.trim();
+  if (!val) return;
+  if (!preset) input.value = "";
+  if (preset) switchPage("advisor");
+  addMsg("advisorMsgs", "user", val);
+  const typingId = addTyping("advisorMsgs");
+  advisorHistory.push({ role:"user", content:val });
+  const sys = `You are CareerIQ, an elite AI career advisor with deep, real-time knowledge of the tech job market. 
+The user is ${profile.name}, a ${profile.role} (${profile.exp}), targeting ${profile.target} in ${profile.location}. Skills: ${profile.skills.join(", ")}.
+Be highly specific: name real companies, real salary ranges, real tools, real courses. Cite market data. Be direct and actionable. Max 4 paragraphs.`;
+  const fullMsg = advisorHistory.length > 2
+    ? `Previous context: ${JSON.stringify(advisorHistory.slice(-4))}. New question: ${val}`
+    : val;
+  const res = await callClaude(sys, fullMsg, 700);
+  removeTyping(typingId);
+  advisorHistory.push({ role:"assistant", content:res });
+  addMsg("advisorMsgs", "ai", res);
+}
+
+// ══════════════════════════════════════════════════════
+//  CHAT HELPERS
+// ══════════════════════════════════════════════════════
+function addMsg(containerId, role, text) {
+  const c = document.getElementById(containerId);
+  if (!c) return;
+  const d = document.createElement("div");
+  d.className = `msg msg-${role === "ai" ? "ai" : "user"}`;
+  const formatted = text
+    .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+    .replace(/\n\n/g, "<br/><br/>")
+    .replace(/\n/g, "<br/>");
+  d.innerHTML = `${role === "ai" ? '<div class="msg-label">CareerIQ</div>' : ""}
+    <div class="msg-bubble">${formatted}</div>`;
+  c.appendChild(d);
+  c.scrollTop = c.scrollHeight;
+}
+
+function addTyping(containerId) {
+  const c  = document.getElementById(containerId);
+  if (!c) return null;
+  const id = "typing-" + Date.now();
+  const d  = document.createElement("div");
+  d.className = "msg msg-ai";
+  d.id = id;
+  d.innerHTML = `<div class="msg-bubble" style="padding:14px 18px">
+    <span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span>
+  </div>`;
+  c.appendChild(d);
+  c.scrollTop = c.scrollHeight;
+  return id;
+}
+
+function removeTyping(id) {
+  if (id) document.getElementById(id)?.remove();
+}
+
+// ══════════════════════════════════════════════════════
+//  INIT
+// ══════════════════════════════════════════════════════
+window.addEventListener("DOMContentLoaded", () => {
+  // Set home as default after onboard
+});
+</script>
+</body>
+</html>
